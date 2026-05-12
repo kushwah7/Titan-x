@@ -1,0 +1,588 @@
+
+<style>
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css');
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Courier New',Courier,monospace;background:#0a0a0a;color:#f0f0f0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:12px}
+
+/* ── Animations ── */
+@keyframes fadeSlideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeSlideRight{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeSlideLeft{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+@keyframes pulseRing{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.35;transform:scale(0.85)}}
+@keyframes blink{0%,80%,100%{opacity:.12}40%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes popIn{0%{transform:scale(0.75);opacity:0}60%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
+@keyframes shimmer{0%{background-position:-200% center}100%{background-position:200% center}}
+@keyframes borderPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,0.6)}50%{box-shadow:0 0 0 5px rgba(37,99,235,0)}}
+@keyframes scanLine{0%{top:-2px}100%{top:100%}}
+@keyframes glowPulse{0%,100%{text-shadow:0 0 8px rgba(96,165,250,0.4)}50%{text-shadow:0 0 20px rgba(96,165,250,0.9),0 0 40px rgba(37,99,235,0.4)}}
+@keyframes dotPop{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes slideInKey{from{opacity:0;max-height:0;padding-top:0;padding-bottom:0}to{opacity:1;max-height:80px}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes ripple{0%{transform:scale(0);opacity:0.6}100%{transform:scale(2.5);opacity:0}}
+
+/* ── Shell ── */
+.shell{
+  border:1px solid #2563EB;
+  border-radius:18px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  background:#0f0f0f;
+  width:100%;max-width:680px;
+  animation:fadeSlideIn .5s cubic-bezier(.22,.68,0,1.2) both;
+  position:relative;
+  box-shadow:0 0 0 1px rgba(37,99,235,0.15),0 4px 40px rgba(37,99,235,0.18),0 20px 60px rgba(0,0,0,0.7);
+}
+/* scan line effect */
+.shell::before{
+  content:'';position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(96,165,250,0.4),transparent);
+  animation:scanLine 5s linear infinite;
+  pointer-events:none;z-index:10;
+}
+
+/* ── Topbar ── */
+.topbar{
+  background:#0d0d0d;
+  border-bottom:1px solid rgba(37,99,235,0.3);
+  padding:13px 18px;
+  display:flex;align-items:center;gap:10px;
+  position:relative;overflow:hidden;
+}
+.topbar::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,#2563EB,transparent);
+}
+.dots{display:flex;gap:7px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;cursor:pointer;transition:transform .2s}
+.dot:hover{transform:scale(1.3)}
+.dot.r{background:#E24B4A;box-shadow:0 0 6px #E24B4A55}
+.dot.y{background:#EF9F27;box-shadow:0 0 6px #EF9F2755}
+.dot.g{background:#22C55E;box-shadow:0 0 6px #22C55E55;animation:dotPop 2s ease-in-out infinite}
+
+.brand{display:flex;align-items:center;gap:9px;margin-left:10px;flex:1}
+.brand-icon{
+  width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(135deg,#1D4ED8,#2563EB);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:15px;
+  box-shadow:0 0 10px rgba(37,99,235,0.5);
+  animation:float 3s ease-in-out infinite;
+}
+.brand-name{
+  font-size:14px;font-weight:700;letter-spacing:0.08em;
+  background:linear-gradient(90deg,#60A5FA,#93C5FD,#60A5FA);
+  background-size:200% auto;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:shimmer 3s linear infinite,glowPulse 3s ease-in-out infinite;
+}
+.brand-sub{font-size:10px;color:#4B5563;margin-left:2px;letter-spacing:0.04em}
+
+.status-pill{
+  display:flex;align-items:center;gap:5px;font-size:10px;
+  padding:4px 11px;border-radius:99px;
+  background:rgba(37,99,235,0.1);
+  border:0.5px solid rgba(37,99,235,0.4);
+  color:#60A5FA;letter-spacing:0.05em;
+  animation:borderPulse 3s ease-in-out infinite;
+}
+.status-dot{width:6px;height:6px;border-radius:50%;background:#22C55E;animation:pulseRing 1.4s ease-in-out infinite}
+
+/* ── Key Section ── */
+.key-section{
+  padding:10px 16px;
+  border-bottom:1px solid rgba(37,99,235,0.2);
+  background:#0d0d0d;
+  display:flex;gap:8px;align-items:center;
+  animation:fadeSlideIn .5s .12s ease both;
+}
+.key-section label{font-size:11px;color:#6B7280;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.key-section input{
+  flex:1;font-family:inherit;font-size:11px;
+  padding:7px 12px;border-radius:8px;
+  border:1px solid rgba(37,99,235,0.3);
+  background:#111;color:#f0f0f0;
+  transition:border-color .2s,box-shadow .25s,background .2s;
+  letter-spacing:0.05em;
+}
+.key-section input:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,0.18),0 0 12px rgba(37,99,235,0.15);background:#141414}
+.key-section input::placeholder{color:#374151}
+
+.save-btn{
+  font-size:11px;padding:7px 12px;border-radius:8px;
+  border:1px solid rgba(37,99,235,0.35);
+  background:rgba(37,99,235,0.08);cursor:pointer;
+  color:#60A5FA;font-family:inherit;
+  transition:background .18s,color .18s,transform .12s,box-shadow .18s;
+  display:flex;align-items:center;gap:4px;white-space:nowrap;
+  position:relative;overflow:hidden;
+}
+.save-btn::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle,rgba(96,165,250,0.3),transparent 70%);
+  transform:scale(0);opacity:0;transition:transform .4s,opacity .4s;
+}
+.save-btn:hover{background:rgba(37,99,235,0.2);color:#93C5FD;transform:scale(1.03);box-shadow:0 0 10px rgba(37,99,235,0.25)}
+.save-btn:active{transform:scale(0.96)}
+.save-btn:active::after{transform:scale(2);opacity:1}
+
+.key-badge{font-size:10px;padding:3px 10px;border-radius:99px;white-space:nowrap;transition:all .35s;font-weight:600;letter-spacing:0.05em}
+.key-badge.ok{background:rgba(34,197,94,0.1);color:#22C55E;border:0.5px solid rgba(34,197,94,0.3)}
+.key-badge.no{background:rgba(239,68,68,0.1);color:#EF4444;border:0.5px solid rgba(239,68,68,0.3)}
+.key-badge.ok{animation:popIn .3s ease}
+
+.groq-link{font-size:10px;color:#3B82F6;text-decoration:none;display:flex;align-items:center;gap:3px;white-space:nowrap;transition:color .2s}
+.groq-link:hover{color:#60A5FA;text-decoration:underline}
+
+/* ── Controls ── */
+.controls{
+  padding:8px 16px;
+  border-bottom:1px solid rgba(37,99,235,0.15);
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  background:#0d0d0d;
+  animation:fadeSlideIn .5s .18s ease both;
+}
+.controls select{
+  font-size:11px;font-family:inherit;
+  padding:5px 10px;border-radius:8px;
+  border:1px solid rgba(37,99,235,0.3);
+  background:#111;color:#d1d5db;
+  cursor:pointer;transition:border-color .2s,box-shadow .2s;
+}
+.controls select:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 2px rgba(37,99,235,0.15)}
+.sep{width:1px;height:20px;background:rgba(37,99,235,0.25);margin:0 2px}
+
+.mode-pills{display:flex;gap:4px;flex-wrap:wrap}
+.mode-pill{
+  font-size:10px;padding:4px 11px;border-radius:99px;
+  border:1px solid rgba(37,99,235,0.2);
+  background:transparent;cursor:pointer;
+  color:#6B7280;font-family:inherit;
+  transition:all .22s;display:flex;align-items:center;gap:4px;
+  position:relative;overflow:hidden;
+}
+.mode-pill:hover{background:rgba(37,99,235,0.1);border-color:rgba(37,99,235,0.4);color:#93C5FD;transform:translateY(-1px)}
+.mode-pill.active{
+  background:rgba(37,99,235,0.18);color:#60A5FA;
+  border-color:#2563EB;
+  animation:popIn .25s ease;
+  box-shadow:0 0 10px rgba(37,99,235,0.25);
+}
+
+/* ── Quick Row ── */
+.quick-row{
+  padding:8px 16px;display:flex;gap:5px;flex-wrap:wrap;
+  border-bottom:1px solid rgba(37,99,235,0.15);
+  background:#0d0d0d;
+  animation:fadeSlideIn .5s .22s ease both;
+}
+.qbtn{
+  font-size:10px;padding:4px 10px;border-radius:8px;
+  border:1px solid rgba(37,99,235,0.2);
+  background:transparent;cursor:pointer;
+  color:#6B7280;font-family:inherit;
+  transition:all .18s;display:flex;align-items:center;gap:4px;
+  position:relative;overflow:hidden;
+}
+.qbtn:hover{
+  background:rgba(37,99,235,0.12);color:#93C5FD;
+  border-color:rgba(37,99,235,0.45);
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(37,99,235,0.2);
+}
+.qbtn:active{transform:translateY(0)}
+
+/* ── Messages ── */
+.messages{
+  flex:1;overflow-y:auto;padding:16px;
+  display:flex;flex-direction:column;gap:12px;
+  min-height:280px;max-height:380px;
+  scroll-behavior:smooth;
+  background:#0a0a0a;
+}
+.messages::-webkit-scrollbar{width:4px}
+.messages::-webkit-scrollbar-track{background:transparent}
+.messages::-webkit-scrollbar-thumb{background:rgba(37,99,235,0.3);border-radius:99px}
+.messages::-webkit-scrollbar-thumb:hover{background:rgba(37,99,235,0.5)}
+
+.msg{display:flex;gap:8px;align-items:flex-start}
+.msg.user{flex-direction:row-reverse}
+.msg.ai-msg{animation:fadeSlideRight .35s cubic-bezier(.22,.68,0,1.2) both}
+.msg.user{animation:fadeSlideLeft .35s cubic-bezier(.22,.68,0,1.2) both}
+
+.avatar{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;flex-shrink:0;
+  transition:transform .2s,box-shadow .2s;
+}
+.avatar:hover{transform:scale(1.12)}
+.avatar.ai{
+  background:linear-gradient(135deg,#1D4ED8,#2563EB);color:#fff;
+  border:1px solid rgba(37,99,235,0.5);
+  box-shadow:0 0 10px rgba(37,99,235,0.4);
+}
+.avatar.user{
+  background:#1a1a1a;color:#9CA3AF;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+.bubble{
+  max-width:80%;padding:10px 14px;
+  border-radius:14px;font-size:12px;line-height:1.75;
+  font-family:inherit;
+  border:1px solid rgba(37,99,235,0.15);
+  background:#111;
+  color:#e5e7eb;
+  white-space:pre-wrap;word-break:break-word;
+  transition:border-color .2s,box-shadow .2s;
+}
+.bubble:hover{border-color:rgba(37,99,235,0.4);box-shadow:0 0 14px rgba(37,99,235,0.12)}
+.bubble.user{
+  background:#131d35;border:1px solid rgba(37,99,235,0.3);
+  border-radius:14px 4px 14px 14px;color:#d1d5db;
+}
+.bubble.ai{border-radius:4px 14px 14px 14px}
+
+.tag{display:inline-flex;align-items:center;gap:3px;font-size:9px;padding:2px 7px;border-radius:99px;margin-bottom:6px;font-weight:600;letter-spacing:0.06em}
+.tag.recon{background:rgba(59,130,246,0.12);color:#60A5FA;border:0.5px solid rgba(59,130,246,0.3)}
+.tag.cve{background:rgba(239,68,68,0.1);color:#F87171;border:0.5px solid rgba(239,68,68,0.3)}
+.tag.payload{background:rgba(234,179,8,0.1);color:#FACC15;border:0.5px solid rgba(234,179,8,0.3)}
+.tag.report{background:rgba(34,197,94,0.1);color:#4ADE80;border:0.5px solid rgba(34,197,94,0.3)}
+.tag.ai{background:rgba(37,99,235,0.12);color:#60A5FA;border:0.5px solid rgba(37,99,235,0.35)}
+
+.code-block{
+  background:#0d0d0d;
+  border:1px solid rgba(37,99,235,0.2);
+  border-left:2px solid #2563EB;
+  border-radius:0 8px 8px 0;
+  padding:8px 12px;margin:6px 0;
+  font-size:11px;overflow-x:auto;white-space:pre;
+  color:#93C5FD;
+  box-shadow:inset 0 0 20px rgba(37,99,235,0.05);
+}
+
+.typing-bubble{display:flex;align-items:center;gap:5px;padding:12px 14px}
+.typing-bubble span{
+  width:7px;height:7px;border-radius:50%;
+  background:#2563EB;
+  animation:blink 1.3s infinite;
+  box-shadow:0 0 6px rgba(37,99,235,0.6);
+}
+.typing-bubble span:nth-child(2){animation-delay:.2s}
+.typing-bubble span:nth-child(3){animation-delay:.4s}
+
+/* ── Input Area ── */
+.input-area{
+  border-top:1px solid rgba(37,99,235,0.2);
+  background:#0d0d0d;
+  padding:12px 16px;
+  position:relative;
+}
+.input-area::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,#2563EB,transparent);
+}
+.input-row{display:flex;gap:8px;align-items:flex-end}
+.input-row textarea{
+  flex:1;background:#111;
+  border:1px solid rgba(37,99,235,0.25);
+  border-radius:12px;padding:9px 14px;
+  font-size:12px;font-family:inherit;
+  color:#e5e7eb;resize:none;
+  min-height:40px;max-height:100px;
+  transition:border-color .22s,box-shadow .22s,background .2s;
+}
+.input-row textarea:focus{
+  outline:none;border-color:#2563EB;
+  box-shadow:0 0 0 3px rgba(37,99,235,0.15),0 0 16px rgba(37,99,235,0.12);
+  background:#141414;
+}
+.input-row textarea::placeholder{color:#374151}
+
+.send-btn{
+  background:linear-gradient(135deg,#1D4ED8,#2563EB);
+  color:#fff;border:none;border-radius:12px;
+  padding:9px 17px;font-size:12px;cursor:pointer;
+  font-family:inherit;
+  display:flex;align-items:center;gap:6px;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  white-space:nowrap;
+  box-shadow:0 0 14px rgba(37,99,235,0.4);
+  position:relative;overflow:hidden;
+}
+.send-btn::before{
+  content:'';position:absolute;inset:-1px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.1),transparent);
+  border-radius:inherit;
+}
+.send-btn:hover{
+  background:linear-gradient(135deg,#1E40AF,#1D4ED8);
+  transform:scale(1.04);
+  box-shadow:0 0 22px rgba(37,99,235,0.6),0 4px 16px rgba(0,0,0,0.4);
+}
+.send-btn:active{transform:scale(0.96)}
+.send-btn:disabled{opacity:0.35;cursor:not-allowed;transform:none;box-shadow:none}
+.send-btn.loading i{animation:spin .7s linear infinite}
+
+.disclaimer{font-size:10px;color:#374151;text-align:center;padding:6px 0 0;letter-spacing:0.04em}
+
+/* ── Permanent key saved badge ── */
+.perm-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;padding:2px 8px;border-radius:99px;
+  background:rgba(37,99,235,0.12);color:#3B82F6;
+  border:0.5px solid rgba(37,99,235,0.3);
+  animation:popIn .3s ease;
+  white-space:nowrap;
+}
+</style>
+
+<div class="shell">
+
+  <div class="topbar">
+    <div class="dots">
+      <span class="dot r"></span>
+      <span class="dot y"></span>
+      <span class="dot g"></span>
+    </div>
+    <div class="brand">
+      <div class="brand-icon"><i class="ti ti-shield-lock" aria-hidden="true"></i></div>
+      <span class="brand-name">TITAN-X</span>
+      <span class="brand-sub">ethical hacking ai</span>
+    </div>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      groq · free
+    </div>
+  </div>
+
+  <div class="key-section">
+    <label><i class="ti ti-key" style="font-size:13px"></i> api key</label>
+    <input type="password" id="apiKey" placeholder="gsk_... paste your Groq key" oninput="checkKey()">
+    <button class="save-btn" onclick="saveKey()">
+      <i class="ti ti-device-floppy"></i> save
+    </button>
+    <span class="key-badge no" id="keyStatus">no key</span>
+    <span class="perm-badge" id="permBadge" style="display:none"><i class="ti ti-lock" style="font-size:10px"></i> saved</span>
+    <a class="groq-link" href="https://console.groq.com/keys" target="_blank">
+      <i class="ti ti-external-link" style="font-size:11px"></i> free key
+    </a>
+  </div>
+
+  <div class="controls">
+    <i class="ti ti-cpu" style="font-size:14px;color:#374151"></i>
+    <select id="modelSelect">
+      <option value="llama-3.3-70b-versatile">Llama 3.3 70B — best quality</option>
+      <option value="llama-3.1-8b-instant">Llama 3.1 8B — fastest</option>
+      <option value="meta-llama/llama-4-scout-17b-16e-instruct">Llama 4 Scout 17B</option>
+      <option value="qwen/qwen3-32b">Qwen 3 32B</option>
+      <option value="moonshotai/kimi-k2-instruct-0905">Kimi K2 — reasoning</option>
+    </select>
+    <div class="sep"></div>
+    <div class="mode-pills">
+      <button class="mode-pill active" onclick="setMode('general',this)"><i class="ti ti-terminal-2"></i>general</button>
+      <button class="mode-pill" onclick="setMode('recon',this)"><i class="ti ti-radar"></i>recon</button>
+      <button class="mode-pill" onclick="setMode('cve',this)"><i class="ti ti-bug"></i>cve</button>
+      <button class="mode-pill" onclick="setMode('payload',this)"><i class="ti ti-code"></i>payload</button>
+      <button class="mode-pill" onclick="setMode('report',this)"><i class="ti ti-file-text"></i>report</button>
+    </div>
+  </div>
+
+  <div class="quick-row">
+    <button class="qbtn" onclick="quickAsk('How do I perform passive recon on a domain? List key OSINT tools and commands.')"><i class="ti ti-radar"></i>passive recon</button>
+    <button class="qbtn" onclick="quickAsk('Explain CVE-2021-44228 Log4Shell: severity, how it works, and how to patch it.')"><i class="ti ti-bug"></i>log4shell</button>
+    <button class="qbtn" onclick="quickAsk('Explain SQL injection payloads for authorized CTF/lab testing and defenses.')"><i class="ti ti-code"></i>sqli payload</button>
+    <button class="qbtn" onclick="quickAsk('Generate a professional penetration testing report template with all standard sections.')"><i class="ti ti-file-text"></i>pentest report</button>
+    <button class="qbtn" onclick="quickAsk('What nmap commands are used for network scanning in authorized pentests?')"><i class="ti ti-network"></i>nmap scan</button>
+    <button class="qbtn" onclick="quickAsk('Explain XSS attack types and how to test for them in an authorized environment.')"><i class="ti ti-world"></i>xss testing</button>
+  </div>
+
+  <div class="messages" id="messages">
+    <div class="msg ai-msg">
+      <div class="avatar ai">TX</div>
+      <div class="bubble ai">
+<span class="tag ai"><i class="ti ti-shield-lock" style="font-size:9px"></i> TITAN-X v4</span>
+<b>Redesigned · Matte Black · Blue Core</b>
+
+Your API key is saved <b>permanently</b> in your browser.
+Paste your free Groq key above — it will auto-load next time.
+Get one free at <a href="https://console.groq.com/keys" target="_blank" style="color:#3B82F6">console.groq.com/keys</a> — no credit card.
+
+Modules available:
+<span class="tag recon"><i class="ti ti-radar" style="font-size:9px"></i> recon</span> OSINT · subdomain enum · passive/active
+<span class="tag cve"><i class="ti ti-bug" style="font-size:9px"></i> cve</span> Vulnerability research · CVSS · patches
+<span class="tag payload"><i class="ti ti-code" style="font-size:9px"></i> payload</span> Web exploits · CTF · defense techniques
+<span class="tag report"><i class="ti ti-file-text" style="font-size:9px"></i> report</span> Professional pentest report generation
+
+For authorized testing, CTF labs, and security research only.
+      </div>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-row">
+      <textarea id="userInput" placeholder="ask about recon, CVEs, payloads, or generate a report..." rows="1"
+        onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+        <i class="ti ti-send" id="sendIcon"></i> send
+      </button>
+    </div>
+    <p class="disclaimer">authorized security testing · ctf labs · educational use only</p>
+  </div>
+
+</div>
+
+<script>
+const PROMPTS={
+  general:`You are TITAN-X, an elite ethical hacking AI assistant. Be CONCISE — keep answers short and direct (3-6 lines max for simple questions). Use bullet points, not long paragraphs. No lengthy intros or disclaimers. No "Introduction" or "Important Notice" headers. Just answer the question directly. For code, show a snippet only. Never assist with unauthorized access or malware.`,
+  recon:`You are TITAN-X Recon Module. Be CONCISE — answer in 3-8 lines max. Give direct commands and tool names, no lengthy explanations. Bullet points only. Skip preamble. Example format: tool → command → what it does (one line). Always require written authorization in one short line only.`,
+  cve:`You are TITAN-X CVE Module. Be CONCISE. Format: CVE ID | CVSS | one-line description | affected versions | fix. No long paragraphs. Keep total response under 10 lines. Skip all filler text.`,
+  payload:`You are TITAN-X Payload Module for authorized testing. Be CONCISE — show payload, one-line explanation, one-line defense. No lengthy intros. Bullet points. Max 8 lines per answer. Authorized environments only.`,
+  report:`You are TITAN-X Report Module. Be CONCISE — give a compact template outline with section names and one-line descriptions. No essay-style writing. Use bullet points. Max 12 lines.`
+};
+
+const tagMap={general:'ai',recon:'recon',cve:'cve',payload:'payload',report:'report'};
+const tagLabel={ai:'TITAN-X',recon:'RECON',cve:'CVE',payload:'PAYLOAD',report:'REPORT'};
+const tagIcon={ai:'ti-shield-lock',recon:'ti-radar',cve:'ti-bug',payload:'ti-code',report:'ti-file-text'};
+
+let mode='general', history=[], loading=false;
+const LS_KEY='titanx_groq_key';
+
+/* ── Permanent key persistence ── */
+function loadSavedKey(){
+  try{
+    const saved=localStorage.getItem(LS_KEY);
+    if(saved&&saved.startsWith('gsk_')&&saved.length>20){
+      document.getElementById('apiKey').value=saved;
+      checkKey();
+      document.getElementById('permBadge').style.display='inline-flex';
+    }
+  }catch(e){}
+}
+
+function checkKey(){
+  const k=document.getElementById('apiKey').value.trim();
+  const s=document.getElementById('keyStatus');
+  const ok=k.startsWith('gsk_')&&k.length>20;
+  s.className='key-badge '+(ok?'ok':'no');
+  s.textContent=ok?'key set':'no key';
+}
+
+function saveKey(){
+  const k=document.getElementById('apiKey').value.trim();
+  checkKey();
+  if(k&&k.startsWith('gsk_')&&k.length>20){
+    try{localStorage.setItem(LS_KEY,k);}catch(e){}
+    document.getElementById('permBadge').style.display='inline-flex';
+    addMsg('ai','<b>API key saved permanently</b> in your browser.\nIt will auto-load on your next visit. Ready to go!','ai');
+  } else {
+    document.getElementById('permBadge').style.display='none';
+    addMsg('ai','Please enter a valid Groq API key (starts with <b>gsk_</b>).','ai');
+  }
+}
+
+function setMode(m,btn){
+  mode=m; history=[];
+  document.querySelectorAll('.mode-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  addMsg('ai',`Switched to <b>${m.toUpperCase()}</b> mode. Conversation reset.\nReady for ${m==='general'?'ethical hacking questions':m+' analysis'}.`,'ai');
+}
+
+function quickAsk(q){
+  document.getElementById('userInput').value=q;
+  sendMessage();
+}
+
+function handleKey(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}
+}
+
+function autoResize(el){
+  el.style.height='auto';
+  el.style.height=Math.min(el.scrollHeight,100)+'px';
+}
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+function fmt(text){
+  return esc(text)
+    .replace(/```([a-z]*)\n([\s\S]*?)```/g,(_,l,c)=>`<div class="code-block">${c.trim()}</div>`)
+    .replace(/`([^`\n]+)`/g,'<code style="background:#0d0d0d;border:1px solid rgba(37,99,235,0.2);padding:1px 6px;border-radius:4px;font-size:11px;color:#60A5FA">$1</code>')
+    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')
+    .replace(/\n/g,'<br>');
+}
+
+function addMsg(role,content,tag){
+  const msgs=document.getElementById('messages');
+  const d=document.createElement('div');
+  d.className=`msg ${role==='ai'?'ai-msg':'user'}`;
+  const tg=tag?`<span class="tag ${tag}"><i class="ti ${tagIcon[tag]||'ti-shield'}" style="font-size:9px"></i> ${tagLabel[tag]||tag.toUpperCase()}</span>\n`:'';
+  d.innerHTML=`<div class="avatar ${role}">${role==='ai'?'TX':'YOU'}</div><div class="bubble ${role}">${tg}${content}</div>`;
+  msgs.appendChild(d);
+  setTimeout(()=>msgs.scrollTop=msgs.scrollHeight,50);
+}
+
+function addTyping(){
+  const msgs=document.getElementById('messages');
+  const d=document.createElement('div');
+  d.className='msg ai-msg'; d.id='typ';
+  d.innerHTML=`<div class="avatar ai">TX</div><div class="bubble ai"><div class="typing-bubble"><span></span><span></span><span></span></div></div>`;
+  msgs.appendChild(d);
+  setTimeout(()=>msgs.scrollTop=msgs.scrollHeight,50);
+}
+
+function removeTyping(){const t=document.getElementById('typ');if(t)t.remove();}
+
+async function sendMessage(){
+  if(loading)return;
+  const apiKey=document.getElementById('apiKey').value.trim();
+  if(!apiKey||!apiKey.startsWith('gsk_')){
+    addMsg('ai','Please enter your Groq API key above.\nGet a free key at <a href="https://console.groq.com/keys" target="_blank" style="color:#3B82F6">console.groq.com/keys</a>.','ai');
+    return;
+  }
+  const inp=document.getElementById('userInput');
+  const text=inp.value.trim();
+  if(!text)return;
+  inp.value='';inp.style.height='auto';
+  loading=true;
+  const btn=document.getElementById('sendBtn');
+  const icon=document.getElementById('sendIcon');
+  btn.disabled=true;btn.classList.add('loading');
+  icon.className='ti ti-loader';
+  addMsg('user',esc(text),null);
+  history.push({role:'user',content:text});
+  addTyping();
+  try{
+    const res=await fetch('https://api.groq.com/openai/v1/chat/completions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':`Bearer ${apiKey}`},
+      body:JSON.stringify({
+        model:document.getElementById('modelSelect').value,
+        max_tokens:350,
+        messages:[{role:'system',content:PROMPTS[mode]},...history]
+      })
+    });
+    const data=await res.json();
+    removeTyping();
+    if(data.choices&&data.choices[0]){
+      const reply=data.choices[0].message.content;
+      history.push({role:'assistant',content:reply});
+      addMsg('ai',fmt(reply),tagMap[mode]);
+    } else if(data.error){
+      addMsg('ai',`<b>API Error:</b> ${esc(data.error.message||JSON.stringify(data.error))}`,'ai');
+    } else {
+      addMsg('ai','No response received. Please check your API key.','ai');
+    }
+  }catch(err){
+    removeTyping();
+    addMsg('ai',`<b>Network error:</b> ${esc(err.message)}`,'ai');
+  }
+  loading=false;btn.disabled=false;btn.classList.remove('loading');
+  icon.className='ti ti-send';
+}
+
+/* Auto-load saved key on start */
+loadSavedKey();
+</script>
